@@ -1,0 +1,110 @@
+{
+  "_canvas": "tapFrac is [x / screenWidth, yFromTop / screenHeight]. The CanvasScaler matches on HEIGHT at 1080x2400 and the capture device is forced to 1080x2400, so the canvas resolves to exactly that and a canvas coordinate IS the tap fraction. Every number is read out of RrtConfig.cs by tools/emit-scenario.py, which proves each tap lands at least 20 units inside the box of the control it names, at the capture width and at the widest plausible phone.",
+  "_walk": "The reels are reached through the LOBBY rather than straight off PLAY, so the album carries the cabinet cards as well as the board. The two SPIN taps are the first and second paid spins of a fresh install: the second is the constructed welcome win, and the meter opens at 22 of 24 pips, so the win card and the DAWN RUN card both arrive inside the walk instead of being waited for.",
+  "_safety": "A slot round never ends by itself, so no step can land on a defeat screen. Measured over 300 seeds a cabinet, the WORST passive run to an empty balance is 96 paid spins and the typical one is thousands, and the out-of-credits card offers a free refill rather than a dead end. The cabinet auto-spins only after 26 seconds of silence on a session that has not spun yet - longer than this walk takes to reach its first game frame - so a scripted tap always wins the race, and the backstop stands down entirely while a card is open. waitLoader is on step 1 only: the brand card is the only loader in the app, and the reels never settle while a column is turning.",
+  "steps": [
+    {
+      "waitLoader": true,
+      "wait": 2.5,
+      "shot": "01_MenuScreen",
+      "screen": "menu",
+      "why": "the hub after the brand card hands over"
+    },
+    {
+      "tapFrac": [
+        0.2133,
+        0.6708
+      ],
+      "label": "LOBBY",
+      "wait": 2.4,
+      "shot": "02_LobbyScreen",
+      "screen": "menu",
+      "control": "menu/Route0",
+      "why": "the lobby replaces the hub: three cabinet cards"
+    },
+    {
+      "tapFrac": [
+        0.765,
+        0.2833
+      ],
+      "label": "ENTER DAWN LANE",
+      "wait": 3.2,
+      "shot": "03_GameScreen_Idle",
+      "screen": "lobby",
+      "control": "lobby/Enter0",
+      "why": "the reels open on their resting board"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.8042
+      ],
+      "label": "SPIN",
+      "wait": 5.0,
+      "shot": "04_GameScreen_Spin",
+      "screen": "game",
+      "control": "game/SpinKey",
+      "why": "new stops, the meter moved, the banner changed"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.8042
+      ],
+      "label": "SPIN",
+      "wait": 6.0,
+      "shot": "05_GameScreen_BigWin",
+      "screen": "game",
+      "control": "game/SpinKey",
+      "why": "the second paid spin of a new install is the constructed welcome win, which raises the BIG CROSSING card"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.5454
+      ],
+      "label": "KEEP GOING",
+      "wait": 2.6,
+      "shot": "06_GameScreen_DawnRun",
+      "screen": "win",
+      "control": "win/KeepGoing",
+      "why": "closing the win card finds a full meter, so the DAWN RUN card takes the screen"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.5771
+      ],
+      "label": "ROLL ON",
+      "wait": 2.6,
+      "shot": "07_GameScreen_FeatureLeg",
+      "screen": "dawn",
+      "control": "dawn/RollOn",
+      "why": "the card closes onto the feature board: amber frame, leg rail, x1 badge"
+    },
+    {
+      "tapFrac": [
+        0.825,
+        0.0833
+      ],
+      "label": "PAUSE",
+      "wait": 2.4,
+      "shot": "08_PausePop",
+      "screen": "game",
+      "control": "game/PauseKey",
+      "why": "the pause card opens over the reels with the session line"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.5771
+      ],
+      "label": "END RUN",
+      "wait": 3.0,
+      "shot": "09_GameResult_Report",
+      "screen": "pause",
+      "control": "pause/EndRun",
+      "why": "ending the run opens the report screen"
+    }
+  ]
+}
